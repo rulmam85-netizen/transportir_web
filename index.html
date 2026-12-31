@@ -1,0 +1,2556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nusantara Energi Logistik — Transportir & Distribusi BBM Industri</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Bebas Neue (Display) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Bebas Neue', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            accent: 'var(--accent-primary)',
+            tech: 'var(--accent-secondary)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --accent-primary: #F59E0B;
+      --accent-primary-hover: #FBBF24;
+      --accent-primary-rgb: 245, 158, 11;
+      --accent-secondary: #38BDF8;
+      --accent-secondary-rgb: 56, 189, 248;
+      --bg-surface: #090c10;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, select, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--bg-surface);
+      color: #ffffff;
+    }
+
+    /* Fallback Industrial Gradient jika gambar lambat dimuat */
+    .industrial-fallback-bg {
+      background: radial-gradient(circle at 75% 30%, #1e293b 0%, #0f172a 48%, var(--bg-surface) 100%);
+    }
+
+    .text-shadow-hero {
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Animasi teks masuk bertahap (staggered slide-up + fade-in) */
+    .reveal-mask {
+      overflow: hidden;
+      display: block;
+    }
+
+    .reveal-item {
+      transform: translateY(105%);
+      opacity: 0;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.6s ease;
+    }
+
+    .reveal-active .reveal-item {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .delay-1 { transition-delay: 0.06s; }
+    .delay-2 { transition-delay: 0.14s; }
+    .delay-3 { transition-delay: 0.22s; }
+    .delay-4 { transition-delay: 0.30s; }
+    .delay-5 { transition-delay: 0.38s; }
+
+    /* Kartu thumbnail di sisi kanan */
+    .preview-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      box-shadow: 0 20px 42px -12px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.14);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.45s ease,
+                  opacity 0.35s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .preview-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 28px 50px -10px rgba(0, 0, 0, 0.9), 0 0 0 2px rgba(var(--accent-primary-rgb), 0.85);
+    }
+
+    .preview-card img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .preview-card:hover img {
+      transform: scale(1.08);
+    }
+
+    /* Dynamic Theme Helper Classes */
+    .theme-brand-box {
+      background: linear-gradient(135deg, var(--accent-primary), rgba(var(--accent-primary-rgb), 0.78));
+      box-shadow: 0 10px 25px -5px rgba(var(--accent-primary-rgb), 0.38);
+    }
+
+    .theme-btn-primary {
+      background-color: var(--accent-primary);
+      box-shadow: 0 10px 25px -5px rgba(var(--accent-primary-rgb), 0.32);
+    }
+    .theme-btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .theme-text-accent {
+      color: var(--accent-primary);
+    }
+
+    .theme-text-tech {
+      color: var(--accent-secondary);
+    }
+
+    .theme-badge-accent {
+      background-color: rgba(var(--accent-primary-rgb), 0.16);
+      border-color: rgba(var(--accent-primary-rgb), 0.35);
+      color: var(--accent-primary);
+    }
+
+    .theme-badge-tech {
+      background-color: rgba(var(--accent-secondary-rgb), 0.16);
+      border-color: rgba(var(--accent-secondary-rgb), 0.35);
+      color: var(--accent-secondary);
+    }
+
+    .theme-nav-btn:hover {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #090c10;
+    }
+
+    /* Kloning kartu yang mengembang (Expanding Morph Layer) */
+    .expanding-card-clone {
+      position: fixed;
+      z-index: 25;
+      overflow: hidden;
+      background: #0f172a;
+      pointer-events: none;
+      will-change: top, left, width, height, border-radius;
+      transition: top 0.85s cubic-bezier(0.65, 0, 0.35, 1),
+                  left 0.85s cubic-bezier(0.65, 0, 0.35, 1),
+                  width 0.85s cubic-bezier(0.65, 0, 0.35, 1),
+                  height 0.85s cubic-bezier(0.65, 0, 0.35, 1),
+                  border-radius 0.85s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .expanding-card-clone .clone-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(7, 10, 15, 0.88) 0%,
+        rgba(7, 10, 15, 0.55) 50%,
+        rgba(7, 10, 15, 0.30) 100%
+      );
+      opacity: 0;
+      transition: opacity 0.85s ease;
+    }
+
+    .expanding-card-clone.is-expanded .clone-overlay {
+      opacity: 1;
+    }
+
+    .hero-bg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 7s ease-out, opacity 0.5s ease;
+    }
+
+    #topProgressBar {
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    /* Custom Scrollbar untuk Modal */
+    .modal-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 999px;
+    }
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: rgba(245, 158, 11, 0.45);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- MAIN HERO VIEWPORT (100vw x 100vh) -->
+  <main id="heroContainer" class="relative w-screen h-screen overflow-hidden industrial-fallback-bg">
+
+    <!-- 1. TOP PROGRESS INDICATOR BAR -->
+    <div class="fixed top-0 left-0 right-0 h-1 bg-white/10 z-50">
+      <div id="topProgressBar" class="h-full bg-accent w-full"></div>
+    </div>
+
+    <!-- 2. FULL-SCREEN BACKGROUND LAYER -->
+    <div id="bgWrapper" class="absolute inset-0 z-10 overflow-hidden industrial-fallback-bg">
+      <img id="activeBgImage"
+           src=""
+           alt="Armada & Distribusi BBM Industri"
+           class="hero-bg-layer scale-100"
+           onerror="this.style.opacity='0'" />
+      <!-- Industrial Dark Slate Vignette Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#070a0f]/90 via-[#070a0f]/60 to-[#070a0f]/25"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#070a0f]/85 via-transparent to-[#070a0f]/50"></div>
+    </div>
+
+    <!-- LAYER KHUSUS UNTUK ANIMASI MORPH KARTU MEMBESAR -->
+    <div id="morphLayer" class="fixed inset-0 z-20 pointer-events-none"></div>
+
+    <!-- 3. TOP NAVIGATION BAR -->
+    <header class="relative z-40 flex items-center justify-between px-5 sm:px-10 lg:px-14 pt-5 sm:pt-7">
+      <!-- Brand Logo & Company Name -->
+      <a href="#beranda" onclick="openCardToFullscreen(0); return false;" class="flex items-center gap-3 group focus:outline-none">
+        <div id="brandLogoWrapper" class="w-10 h-10 rounded-xl theme-brand-box flex items-center justify-center text-slate-950 transition-transform group-hover:scale-105 overflow-hidden shrink-0">
+          <i id="brandDefaultIcon" data-lucide="fuel" class="w-5 h-5 stroke-[2.3]"></i>
+          <img id="brandCustomLogo" src="" alt="Logo Perusahaan" class="hidden w-full h-full object-contain bg-white/95 p-1" />
+        </div>
+        <div class="flex flex-col">
+          <span id="brandNameDisplay" class="font-display tracking-wider text-lg sm:text-xl text-white leading-none">
+            NUSANTARA ENERGI LOGISTIK
+          </span>
+          <span id="brandTaglineDisplay" class="text-[10px] tracking-[0.2em] theme-text-accent uppercase font-medium mt-0.5">
+            Industrial Fuel Transport &amp; Distribution
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-semibold tracking-[0.14em] uppercase text-white/80">
+        <button type="button" onclick="openCardToFullscreen(0)" class="nav-link hover:opacity-100 transition-colors pb-1 border-b-2 border-accent text-white" data-slide="0">
+          Beranda
+        </button>
+        <button type="button" onclick="openCardToFullscreen(0)" class="nav-link hover:text-white transition-colors pb-1 border-b-2 border-transparent" data-slide="0">
+          Layanan
+        </button>
+        <button type="button" onclick="openModal('priceModal')" class="hover:text-white transition-colors pb-1 border-b-2 border-transparent flex items-center gap-1.5">
+          <span>Daftar Harga BBM</span>
+          <span class="px-1.5 py-0.5 text-[9px] rounded theme-badge-accent border font-bold">LIVE</span>
+        </button>
+        <button type="button" onclick="openModal('fleetModal')" class="hover:text-white transition-colors pb-1 border-b-2 border-transparent">
+          Armada Tangki
+        </button>
+      </nav>
+
+      <!-- Action Buttons: Auto-play & CTA Penawaran -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button id="autoplayToggle"
+                type="button"
+                title="Jeda / Jalankan Otomatis"
+                class="hidden sm:flex items-center gap-2 px-3 py-2 rounded-full bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 text-[11px] font-medium tracking-wider uppercase text-white/90 transition-all">
+          <span id="autoplayDot" class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+          <span id="autoplayLabel">Auto</span>
+        </button>
+
+        <button type="button"
+                onclick="openModal('rfqModal')"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full theme-btn-primary text-slate-950 font-bold text-xs tracking-wider uppercase transition-all active:scale-95">
+          <i data-lucide="file-text" class="w-3.5 h-3.5 stroke-[2.4]"></i>
+          <span>Pesan / Penawaran</span>
+        </button>
+
+        <!-- Admin CMS Trigger Button -->
+        <button id="adminTriggerBtn"
+                type="button"
+                onclick="handleAdminButtonClick()"
+                title="Panel Admin (Kelola Konten & Tema)"
+                class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-full bg-slate-900/75 hover:bg-white/15 backdrop-blur-md border border-white/15 text-xs font-semibold tracking-wider uppercase text-white/85 transition-all active:scale-95">
+          <i data-lucide="settings" class="w-3.5 h-3.5 theme-text-accent"></i>
+          <span class="hidden md:inline">Admin</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 4. MAIN CONTENT AREA (LEFT TYPOGRAPHY + RIGHT EXPANDING CARDS QUEUE) -->
+    <section class="relative z-30 h-[calc(100vh-84px)] flex flex-col justify-between lg:flex-row lg:items-end px-5 sm:px-10 lg:px-14 pb-6 sm:pb-10 pt-3">
+
+      <!-- LEFT SIDE: ANIMATED TYPOGRAPHY, SPEC BADGE & CTA -->
+      <div id="heroTextContainer" class="w-full lg:w-[46%] xl:w-[45%] my-auto lg:my-0 lg:mb-6 reveal-active">
+        <!-- Subtitle + Accent Line -->
+        <div class="reveal-mask mb-2.5">
+          <div class="reveal-item delay-1 flex items-center gap-3">
+            <span class="w-8 h-[2px] bg-accent rounded-full"></span>
+            <span id="heroLocation" class="text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase theme-text-accent">
+              LAYANAN DISTRIBUSI &amp; LOGISTIK
+            </span>
+          </div>
+        </div>
+
+        <!-- Bold Display Title -->
+        <div class="reveal-mask mb-3 sm:mb-4">
+          <h1 id="heroTitle" class="reveal-item delay-2 font-display uppercase text-4xl sm:text-6xl xl:text-7xl leading-[0.96] tracking-wide text-white text-shadow-hero">
+            ANGKUTAN BBM INDUSTRI
+          </h1>
+        </div>
+
+        <!-- Technical Spec Pill Badge -->
+        <div class="reveal-mask mb-4">
+          <div class="reveal-item delay-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900/75 backdrop-blur-md border border-white/15 theme-text-tech text-[11px] sm:text-xs font-medium tracking-wide">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 theme-text-accent shrink-0"></i>
+            <span id="heroSpecBadge">KBLI 49432 • GPS Tracking 24/7 • Tera Metrologi Resmi</span>
+          </div>
+        </div>
+
+        <!-- Short Descriptive Paragraph -->
+        <div class="reveal-mask mb-5 sm:mb-7">
+          <p id="heroDescription" class="reveal-item delay-4 text-xs sm:text-sm xl:text-base text-slate-200/90 font-normal leading-relaxed max-w-lg">
+            Pengiriman bahan bakar minyak non-subsidi (Solar Industri B35/B40) tepat waktu ke lokasi tambang, perkebunan, proyek konstruksi, pabrik, dan bunker kapal dengan sistem GPS &amp; segel digital.
+          </p>
+        </div>
+
+        <!-- Dual Action CTA Buttons -->
+        <div class="reveal-mask">
+          <div class="reveal-item delay-5 flex flex-wrap items-center gap-3">
+            <button id="primaryCtaBtn"
+                    type="button"
+                    class="group inline-flex items-center gap-2.5 px-5 py-3 rounded-full theme-btn-primary text-slate-950 font-bold text-xs tracking-[0.12em] uppercase transition-all duration-300">
+              <span id="primaryCtaLabel">Lihat Detail Layanan</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.4] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+            </button>
+
+            <button id="secondaryCtaBtn"
+                    type="button"
+                    onclick="openModal('rfqModal')"
+                    class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/20 font-semibold text-xs tracking-[0.12em] uppercase transition-all duration-300">
+              <span id="secondaryCtaLabel">Minta Penawaran</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: HORIZONTAL PREVIEW CARDS & CONTROLS -->
+      <div class="w-full lg:w-[52%] xl:w-[53%] flex flex-col justify-end">
+        
+        <!-- Upcoming Cards Track -->
+        <div id="cardsTrack"
+             class="flex items-end gap-3.5 sm:gap-4 overflow-visible pb-4 sm:pb-5">
+          <!-- Kartu-kartu di-render secara dinamis oleh JS -->
+        </div>
+
+        <!-- Bottom Controls Bar: Prev / Next Buttons + Progress Line + Slide Counter -->
+        <div class="flex items-center gap-4 sm:gap-5 pt-1">
+          <!-- Navigation Buttons -->
+          <div class="flex items-center gap-2">
+            <button id="prevBtn"
+                    type="button"
+                    aria-label="Slide Sebelumnya"
+                    class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-white/25 bg-slate-900/50 theme-nav-btn backdrop-blur-md flex items-center justify-center text-white transition-all duration-300 active:scale-95">
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button id="nextBtn"
+                    type="button"
+                    aria-label="Slide Berikutnya"
+                    class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-white/25 bg-slate-900/50 theme-nav-btn backdrop-blur-md flex items-center justify-center text-white transition-all duration-300 active:scale-95">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <!-- Horizontal Divider Progress Line -->
+          <div class="flex-1 h-[3px] bg-white/15 rounded-full overflow-hidden">
+            <div id="slideProgressFill"
+                 class="h-full bg-accent transition-all duration-700 ease-out"
+                 style="width: 20%;"></div>
+          </div>
+
+          <!-- Slide Counter (01 / 05) -->
+          <div class="font-display tracking-wider flex items-baseline gap-1.5">
+            <span id="currentSlideNum" class="text-2xl sm:text-3xl text-white">01</span>
+            <span class="text-xs text-white/40">/</span>
+            <span id="totalSlideNum" class="text-xs sm:text-sm text-white/60">05</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODAL 1: DETAIL LAYANAN & STANDAR HSE
+         ===================================================================== -->
+    <div id="serviceDetailModal"
+         class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+      <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto modal-scroll rounded-2xl bg-slate-900/95 border border-white/15 p-6 sm:p-8 shadow-2xl text-white">
+        <button type="button" onclick="closeModal('serviceDetailModal')"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-400 text-[11px] font-semibold tracking-widest uppercase mb-2">
+          <i data-lucide="truck" class="w-3.5 h-3.5"></i>
+          <span id="detailModalTag">Layanan Transportir &amp; Niaga BBM</span>
+        </div>
+        <h2 id="detailModalTitle" class="font-display text-3xl sm:text-4xl tracking-wide uppercase text-white mb-2">
+          ANGKUTAN BBM INDUSTRI
+        </h2>
+        <p id="detailModalDesc" class="text-sm text-slate-300 leading-relaxed mb-6">
+          Solusi pengiriman BBM non-subsidi terintegrasi untuk sektor pertambangan, perkebunan kelapa sawit, konstruksi jalan tol, industri manufaktur, serta layanan bunker kapal.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <div class="flex items-center gap-2 text-amber-400 font-semibold text-xs uppercase tracking-wider mb-1.5">
+              <i data-lucide="satellite" class="w-4 h-4"></i>
+              <span>GPS &amp; Segel Digital</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Pemantauan posisi armada secara real-time 24/7 serta segel pengaman bernomor seri pada mainhole dan keran bongkar.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <div class="flex items-center gap-2 text-sky-400 font-semibold text-xs uppercase tracking-wider mb-1.5">
+              <i data-lucide="gauge" class="w-4 h-4"></i>
+              <span>Akurasi Tera Metrologi</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Seluruh kompartemen tangki dilengkapi Surat Keterangan Hasil Pengujian (SKHP) Tera Metrologi &amp; flowmeter terkalibrasi.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <div class="flex items-center gap-2 text-emerald-400 font-semibold text-xs uppercase tracking-wider mb-1.5">
+              <i data-lucide="hard-hat" class="w-4 h-4"></i>
+              <span>Standar K3 &amp; HSE Migas</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Armada dilengkapi APAR, grounding cable, spill kit, serta dikemudikan oleh driver bersertifikat K3 Migas.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <div class="flex items-center gap-2 text-amber-400 font-semibold text-xs uppercase tracking-wider mb-1.5">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+              <span>Skema Kontrak &amp; Spot</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Melayani penyewaan armada transportir (dedicated fleet) maupun suplai BBM Franco sampai tangki timbun klien.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button type="button" onclick="closeModal('serviceDetailModal'); openModal('rfqModal');"
+                  class="flex-1 py-3 rounded-xl bg-accent hover:bg-amber-400 text-slate-950 font-bold text-xs tracking-wider uppercase transition-colors">
+            Ajukan Penawaran Angkutan
+          </button>
+          <button type="button" onclick="closeModal('serviceDetailModal'); openModal('fleetModal');"
+                  class="flex-1 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs tracking-wider uppercase transition-colors">
+            Lihat Jenis Armada Tangki
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: DAFTAR HARGA BBM INDUSTRI & KALKULATOR SIMULASI
+         ===================================================================== -->
+    <div id="priceModal"
+         class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+      <div class="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto modal-scroll rounded-2xl bg-slate-900/95 border border-white/15 p-6 sm:p-8 shadow-2xl text-white">
+        <button type="button" onclick="closeModal('priceModal')"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pr-8">
+          <div>
+            <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-amber-400">
+              Update Harga Keekonomian Korporasi
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl tracking-wide uppercase text-white">
+              DAFTAR HARGA BBM INDUSTRI &amp; SIMULASI
+            </h2>
+          </div>
+          <span id="pricePeriodBadge" class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-medium">
+            Periode: Update Mingguan
+          </span>
+        </div>
+
+        <!-- Tabel Harga Indikatif -->
+        <div class="overflow-x-auto rounded-xl border border-white/10 bg-slate-950/60 mb-6">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-white/10 bg-white/5 text-slate-300 uppercase text-[11px] tracking-wider">
+                <th class="py-3 px-4">Produk BBM</th>
+                <th class="py-3 px-4">Spesifikasi</th>
+                <th class="py-3 px-4">Loco Depot / Liter</th>
+                <th class="py-3 px-4">Franco Site / Liter</th>
+              </tr>
+            </thead>
+            <tbody id="priceTableBody" class="divide-y divide-white/10">
+              <!-- Di-render dinamis oleh JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Kalkulator Simulasi Biaya -->
+        <div class="p-4 sm:p-5 rounded-xl bg-white/5 border border-amber-400/25 mb-5">
+          <div class="flex items-center gap-2 text-amber-400 font-semibold text-xs uppercase tracking-wider mb-4">
+            <i data-lucide="calculator" class="w-4 h-4"></i>
+            <span>Kalkulator Estimasi Pemesanan &amp; Angkutan</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1.5">Jenis Produk BBM</label>
+              <select id="calcFuelType" onchange="calculateFuelCost()"
+                      class="w-full px-3 py-2.5 rounded-lg bg-slate-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400">
+                <!-- Di-render dinamis oleh JS -->
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1.5">Kapasitas Tangki (Liter)</label>
+              <select id="calcVolume" onchange="calculateFuelCost()"
+                      class="w-full px-3 py-2.5 rounded-lg bg-slate-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400">
+                <option value="5000">5.000 Liter (1 Tangki 5 KL)</option>
+                <option value="8000" selected>8.000 Liter (1 Tangki 8 KL)</option>
+                <option value="16000">16.000 Liter (1 Tangki 16 KL)</option>
+                <option value="24000">24.000 Liter (1 Tangki 24 KL)</option>
+                <option value="32000">32.000 Liter (2 Tangki 16 KL)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1.5">Skema Pengiriman</label>
+              <select id="calcDelivery" onchange="calculateFuelCost()"
+                      class="w-full px-3 py-2.5 rounded-lg bg-slate-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400">
+                <option value="0">Loco Depot (Ambil Sendiri)</option>
+                <option value="400" selected>Franco Dalam Kota (+Rp 400/L)</option>
+                <option value="750">Franco Luar Kota / Site (+Rp 750/L)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-white/10">
+            <div>
+              <div class="text-[11px] text-slate-400">Estimasi Total Nilai (Belum termasuk PPN &amp; PBBKB)</div>
+              <div id="calcTotalOutput" class="font-display text-2xl sm:text-3xl tracking-wide text-amber-400 mt-0.5">
+                Rp 110.800.000
+              </div>
+            </div>
+            <button type="button" onclick="applyCalcToRfq()"
+                    class="px-5 py-2.5 rounded-xl bg-accent hover:bg-amber-400 text-slate-950 font-bold text-xs tracking-wider uppercase transition-colors">
+              Kunci Harga &amp; Minta Penawaran
+            </button>
+          </div>
+        </div>
+
+        <p id="priceFooterNote" class="text-[11px] text-slate-400">
+          *Harga di atas bersifat indikatif dan dapat disesuaikan berdasarkan volume kontrak bulanan, jarak tempuh lokasi bongkar, serta termin pembayaran (CBD / TOP).
+        </p>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 3: KATALOG SPESIFIKASI JENIS MOBIL TANGKI
+         ===================================================================== -->
+    <div id="fleetModal"
+         class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+      <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto modal-scroll rounded-2xl bg-slate-900/95 border border-white/15 p-6 sm:p-8 shadow-2xl text-white">
+        <button type="button" onclick="closeModal('fleetModal')"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+
+        <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-sky-400">
+          Spesifikasi Teknis Armada Transportir
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl tracking-wide uppercase text-white mb-5">
+          JENIS MOBIL TANGKI BBM
+        </h2>
+
+        <div id="fleetGridContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <!-- Di-render dinamis oleh JS -->
+        </div>
+
+        <button type="button" onclick="closeModal('fleetModal'); openModal('rfqModal');"
+                class="w-full py-3.5 rounded-xl bg-accent hover:bg-amber-400 text-slate-950 font-bold text-xs tracking-wider uppercase transition-colors">
+          Pesan Armada Tangki Sekarang
+        </button>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 4: FORMULIR PERMINTAAN PENAWARAN (RFQ)
+         ===================================================================== -->
+    <div id="rfqModal"
+         class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+      <div class="relative w-full max-w-lg max-h-[92vh] overflow-y-auto modal-scroll rounded-2xl bg-slate-900/95 border border-white/15 p-6 sm:p-8 shadow-2xl text-white">
+        <button type="button" onclick="closeModal('rfqModal')"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+
+        <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-amber-400">
+          Respon Cepat Tim Niaga &amp; Operasional
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl tracking-wide uppercase text-white mb-4">
+          PERMINTAAN PENAWARAN (RFQ)
+        </h2>
+
+        <form id="rfqForm" onsubmit="handleRfqSubmit(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-slate-300 mb-1">Nama Perusahaan / Instansi *</label>
+            <input type="text" id="rfqCompany" required placeholder="Contoh: PT Borneo Karya Tambang"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-slate-300 mb-1">Nama PIC *</label>
+              <input type="text" id="rfqPic" required placeholder="Nama Lengkap"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-slate-300 mb-1">No. WhatsApp / Telepon *</label>
+              <input type="tel" id="rfqPhone" required placeholder="0812-xxxx-xxxx"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-slate-300 mb-1">Jenis Layanan</label>
+              <select id="rfqService"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400">
+                <option value="Suplai BBM + Angkutan (Franco)">Suplai BBM + Angkutan (Franco)</option>
+                <option value="Jasa Transportir Saja (OAT)">Jasa Transportir Saja (OAT)</option>
+                <option value="Kontrak Sewa Armada Dedicated">Kontrak Sewa Armada Dedicated</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-slate-300 mb-1">Kebutuhan Volume</label>
+              <select id="rfqVolume"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400">
+                <option value="5.000 Liter (5 KL)">5.000 Liter (5 KL)</option>
+                <option value="8.000 Liter (8 KL)">8.000 Liter (8 KL)</option>
+                <option value="16.000 Liter (16 KL)" selected>16.000 Liter (16 KL)</option>
+                <option value="24.000 Liter (24 KL)">24.000 Liter (24 KL)</option>
+                <option value="> 50.000 Liter / Bulan">&gt; 50.000 Liter / Bulan</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-slate-300 mb-1">Lokasi Bongkar / Tujuan Pengiriman *</label>
+            <input type="text" id="rfqDestination" required placeholder="Contoh: Site Morowali / Kawasan Industri Cikarang"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <button type="submit"
+                  class="w-full py-3.5 rounded-xl bg-accent hover:bg-amber-400 text-slate-950 font-bold text-xs tracking-wider uppercase transition-colors shadow-lg shadow-amber-500/20 mt-2">
+            Kirim Permintaan Penawaran
+          </button>
+        </form>
+
+        <!-- Ringkasan Konfirmasi Setelah Submit -->
+        <div id="rfqSuccessBox" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-xs text-emerald-200 space-y-2">
+          <div class="flex items-center gap-2 font-bold text-emerald-300 text-sm">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Permintaan Penawaran Berhasil Dicatat!</span>
+          </div>
+          <p id="rfqSummaryText" class="leading-relaxed text-slate-200"></p>
+          <p id="rfqContactInfo" class="text-[11px] text-amber-300"></p>
+          <button type="button" onclick="resetRfqForm()"
+                  class="mt-2 px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 font-bold uppercase tracking-wider text-[11px]">
+            Buat Permintaan Baru
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 5: LOGIN ADMIN CMS
+         ===================================================================== -->
+    <div id="adminLoginModal"
+         class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-4">
+      <div class="relative w-full max-w-md rounded-2xl bg-slate-900/95 border border-white/15 p-6 sm:p-7 shadow-2xl text-white">
+        <button type="button" onclick="closeModal('adminLoginModal')"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+
+        <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-4">
+          <i data-lucide="lock" class="w-5 h-5"></i>
+        </div>
+
+        <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-amber-400">
+          Content Management System
+        </span>
+        <h2 class="font-display text-3xl tracking-wide uppercase text-white mt-0.5 mb-2">
+          LOGIN PANEL ADMIN
+        </h2>
+        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+          Masuk untuk mengubah, menambah, atau menghapus kartu slide, gambar, harga BBM industri, dan spesifikasi armada tangki secara langsung tanpa mengubah kode.
+        </p>
+
+        <div class="p-3 rounded-xl bg-sky-500/10 border border-sky-400/25 text-[11px] text-sky-200 mb-4 flex items-center justify-between">
+          <span>Password Default Demo:</span>
+          <code class="px-2 py-0.5 rounded bg-slate-950 text-amber-400 font-mono font-bold">admin123</code>
+        </div>
+
+        <form onsubmit="handleAdminLogin(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1.5">Kata Sandi Admin</label>
+            <input type="password" id="adminPasswordInput" required placeholder="Masukkan kata sandi..."
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            <p id="adminLoginError" class="hidden text-xs text-rose-400 mt-1.5">
+              Kata sandi salah. Silakan coba lagi.
+            </p>
+          </div>
+
+          <button type="submit"
+                  class="w-full py-3 rounded-xl bg-accent hover:bg-amber-400 text-slate-950 font-bold text-xs tracking-wider uppercase transition-colors shadow-lg shadow-amber-500/20">
+            Masuk ke Dashboard Admin
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 6: DASHBOARD ADMIN CMS (KELOLA KONTEN TANPA EDIT KODE)
+         ===================================================================== -->
+    <div id="adminCmsModal"
+         class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-3 sm:p-5">
+      <div class="relative w-full max-w-5xl max-h-[94vh] flex flex-col rounded-2xl bg-slate-900 border border-white/15 shadow-2xl text-white overflow-hidden">
+        
+        <!-- Header Dashboard -->
+        <div class="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 py-4 bg-slate-950/80 border-b border-white/10">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h2 class="font-display text-2xl tracking-wide uppercase text-white leading-none">
+                ADMIN CONTENT MANAGER
+              </h2>
+              <p class="text-[11px] text-slate-400 mt-0.5">
+                Perubahan tersimpan otomatis di browser &amp; langsung diterapkan ke tampilan web
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="logoutAdmin()"
+                    class="px-3 py-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-300 text-[11px] font-semibold uppercase tracking-wider transition-colors">
+              Keluar Admin
+            </button>
+            <button type="button" onclick="closeModal('adminCmsModal')"
+                    class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="flex items-center gap-1.5 px-5 sm:px-7 pt-3 bg-slate-950/40 border-b border-white/10 overflow-x-auto">
+          <button type="button" onclick="switchAdminTab('cards')" id="tabBtn-cards"
+                  class="admin-tab-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider border-b-2 border-amber-400 text-amber-400 whitespace-nowrap">
+            1. Kartu Slide &amp; Gambar
+          </button>
+          <button type="button" onclick="switchAdminTab('prices')" id="tabBtn-prices"
+                  class="admin-tab-btn px-4 py-2.5 text-xs font-semibold uppercase tracking-wider border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
+            2. Harga BBM
+          </button>
+          <button type="button" onclick="switchAdminTab('fleet')" id="tabBtn-fleet"
+                  class="admin-tab-btn px-4 py-2.5 text-xs font-semibold uppercase tracking-wider border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
+            3. Armada Tangki
+          </button>
+          <button type="button" onclick="switchAdminTab('settings')" id="tabBtn-settings"
+                  class="admin-tab-btn px-4 py-2.5 text-xs font-semibold uppercase tracking-wider border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
+            4. Pengaturan &amp; Backup
+          </button>
+        </div>
+
+        <!-- Notification Banner Inside Admin -->
+        <div id="adminToast" class="hidden mx-5 sm:mx-7 mt-3 px-4 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-medium flex items-center justify-between">
+          <span id="adminToastMsg">Perubahan berhasil disimpan!</span>
+        </div>
+
+        <!-- Scrollable Tab Body -->
+        <div class="flex-1 overflow-y-auto modal-scroll p-5 sm:p-7">
+
+          <!-- ===============================================================
+               TAB 1: KELOLA KARTU SLIDE & GAMBAR
+               =============================================================== -->
+          <div id="adminTab-cards" class="admin-tab-panel space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-bold text-white uppercase tracking-wider">Daftar Kartu Slide Aktif</h3>
+                <p class="text-xs text-slate-400">Ubah urutan, edit teks &amp; gambar, atau tambah kartu baru.</p>
+              </div>
+              <button type="button" onclick="openSlideFormModal(-1)"
+                      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-colors">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Tambah Kartu Baru</span>
+              </button>
+            </div>
+
+            <!-- Form Tambah / Edit Kartu (Hidden by default) -->
+            <div id="slideEditorBox" class="hidden p-5 rounded-2xl bg-slate-950/90 border border-amber-400/40 space-y-4">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <h4 id="slideEditorHeading" class="font-display text-2xl tracking-wide text-amber-400 uppercase">
+                  EDIT KARTU SLIDE
+                </h4>
+                <button type="button" onclick="closeSlideFormModal()" class="text-xs text-slate-400 hover:text-white">
+                  Batal
+                </button>
+              </div>
+
+              <input type="hidden" id="editSlideIndex" value="-1" />
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-3">
+                  <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Tag Pendek di Kartu Thumbnail *</label>
+                    <input type="text" id="fieldCardTag" placeholder="Contoh: Layanan Utama / Armada 24 KL"
+                           class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Subjudul / Kategori *</label>
+                    <input type="text" id="fieldSubtitle" placeholder="Contoh: LAYANAN DISTRIBUSI & LOGISTIK"
+                           class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Judul Utama Kartu *</label>
+                    <input type="text" id="fieldTitle" placeholder="Contoh: ANGKUTAN BBM INDUSTRI"
+                           class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Badge Spesifikasi Teknis</label>
+                    <input type="text" id="fieldSpecBadge" placeholder="Contoh: KBLI 49432 • GPS Tracking 24/7 • Tera Resmi"
+                           class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400" />
+                  </div>
+                </div>
+
+                <div class="space-y-3">
+                  <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Deskripsi Lengkap *</label>
+                    <textarea id="fieldDescription" rows="3" placeholder="Jelaskan detail layanan atau spesifikasi..."
+                              class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400"></textarea>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                      <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Teks Tombol Utama</label>
+                      <input type="text" id="fieldPrimaryCta" placeholder="Lihat Detail"
+                             class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Aksi Tombol Utama</label>
+                      <select id="fieldActionType"
+                              class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400">
+                        <option value="layanan">Buka Popup Detail Layanan</option>
+                        <option value="harga">Buka Tabel Harga &amp; Kalkulator</option>
+                        <option value="armada">Buka Spesifikasi Armada Tangki</option>
+                        <option value="penawaran">Buka Form Minta Penawaran</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- Upload / URL Gambar -->
+                  <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Gambar Latar &amp; Kartu (URL atau Upload File)</label>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                      <input type="text" id="fieldImageUrl" oninput="previewSlideImageInput(this.value)" placeholder="https://... atau upload file di samping"
+                             class="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400" />
+                      <label class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-300 text-xs font-semibold whitespace-nowrap">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                        <span>Upload Gambar</span>
+                        <input type="file" accept="image/*" onchange="handleSlideImageUpload(event)" class="hidden" />
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Preview Gambar + Tombol Simpan -->
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-white/10">
+                <div class="flex items-center gap-3">
+                  <img id="slideFormImgPreview" src="" alt="Preview"
+                       class="w-20 h-14 rounded-lg object-cover bg-slate-800 border border-white/15" />
+                  <span class="text-[11px] text-slate-400">Pratinjau gambar kartu &amp; latar belakang layar penuh</span>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                  <button type="button" onclick="closeSlideFormModal()"
+                          class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold uppercase">
+                    Batal
+                  </button>
+                  <button type="button" onclick="saveSlideFromForm()"
+                          class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-accent hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider">
+                    Simpan Kartu
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- List Kartu yang Ada -->
+            <div id="adminCardsList" class="space-y-3">
+              <!-- Di-render dinamis oleh JS -->
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               TAB 2: UPDATE HARGA BBM INDUSTRI
+               =============================================================== -->
+          <div id="adminTab-prices" class="admin-tab-panel hidden space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-bold text-white uppercase tracking-wider">Kelola Daftar Harga BBM Industri</h3>
+                <p class="text-xs text-slate-400">Harga yang diubah di sini otomatis memperbarui Tabel Harga &amp; Kalkulator Simulasi.</p>
+              </div>
+              <button type="button" onclick="addNewPriceRow()"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-300 font-semibold text-xs uppercase">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Tambah Produk BBM</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-slate-950/60 border border-white/10">
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Label Periode Harga</label>
+                <input type="text" id="adminPricePeriod"
+                       class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Catatan Bawah Tabel Harga</label>
+                <input type="text" id="adminPriceNote"
+                       class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-white" />
+              </div>
+            </div>
+
+            <div id="adminPricesList" class="space-y-3">
+              <!-- Di-render dinamis oleh JS -->
+            </div>
+
+            <div class="flex justify-end pt-2">
+              <button type="button" onclick="savePricesFromAdmin()"
+                      class="px-6 py-3 rounded-xl bg-accent hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider">
+                Simpan Perubahan Harga BBM
+              </button>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               TAB 3: KELOLA ARMADA TANGKI
+               =============================================================== -->
+          <div id="adminTab-fleet" class="admin-tab-panel hidden space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-bold text-white uppercase tracking-wider">Kelola Spesifikasi Armada Tangki</h3>
+                <p class="text-xs text-slate-400">Tambah atau ubah spesifikasi jenis mobil tangki yang tampil di modal Armada.</p>
+              </div>
+              <button type="button" onclick="addNewFleetRow()"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-300 font-semibold text-xs uppercase">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Tambah Jenis Tangki</span>
+              </button>
+            </div>
+
+            <div id="adminFleetList" class="space-y-4">
+              <!-- Di-render dinamis oleh JS -->
+            </div>
+
+            <div class="flex justify-end pt-2">
+              <button type="button" onclick="saveFleetFromAdmin()"
+                      class="px-6 py-3 rounded-xl bg-accent hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider">
+                Simpan Spesifikasi Armada
+              </button>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               TAB 4: IDENTITAS PERUSAHAAN, WARNA TEMA & BACKUP DATA
+               =============================================================== -->
+          <div id="adminTab-settings" class="admin-tab-panel hidden space-y-5">
+            
+            <!-- Identitas & Logo Perusahaan -->
+            <div class="p-5 rounded-2xl bg-slate-950/70 border border-white/10 space-y-4">
+              <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                <h3 class="text-sm font-bold theme-text-accent uppercase tracking-wider">Identitas &amp; Logo Perusahaan</h3>
+                <span class="text-[11px] text-slate-400">Tampil di Header &amp; Judul Website</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                <!-- Preview Logo Saat Ini -->
+                <div class="md:col-span-4 flex flex-col items-center justify-center p-4 rounded-xl bg-slate-900/90 border border-white/10 text-center space-y-2.5">
+                  <div id="adminLogoPreviewBox" class="w-16 h-16 rounded-2xl theme-brand-box flex items-center justify-center text-slate-950 overflow-hidden">
+                    <i id="adminLogoDefaultIcon" data-lucide="fuel" class="w-8 h-8 stroke-[2.2]"></i>
+                    <img id="adminLogoPreviewImg" src="" alt="Preview Logo" class="hidden w-full h-full object-contain bg-white p-1.5" />
+                  </div>
+                  <span class="text-[11px] text-slate-300 font-medium">Pratinjau Logo Header</span>
+                  <button type="button" onclick="resetCompanyLogo()"
+                          class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] uppercase tracking-wider text-slate-300">
+                    Gunakan Ikon Bawaan
+                  </button>
+                </div>
+
+                <!-- Form Input Nama, Tagline, & Upload Logo -->
+                <div class="md:col-span-8 space-y-3">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Nama Perusahaan</label>
+                      <input type="text" id="settingCompanyName"
+                             class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Tagline / Sub-nama</label>
+                      <input type="text" id="settingTagline"
+                             class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Logo Perusahaan (URL Gambar atau Upload File PNG/JPG/SVG)</label>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                      <input type="text" id="settingLogoUrl" oninput="previewAdminLogoUrl(this.value)" placeholder="Kosongkan untuk ikon bawaan, atau tempel URL logo..."
+                             class="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400" />
+                      <label class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-300 text-xs font-semibold whitespace-nowrap">
+                        <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                        <span>Upload Logo</span>
+                        <input type="file" accept="image/*" onchange="handleCompanyLogoUpload(event)" class="hidden" />
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kustomisasi Tema Warna Website -->
+            <div class="p-5 rounded-2xl bg-slate-950/70 border border-white/10 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+                <div>
+                  <h3 class="text-sm font-bold theme-text-tech uppercase tracking-wider">Tema Warna Website</h3>
+                  <p class="text-[11px] text-slate-400">Ubah warna aksen utama (tombol, garis indikator, border kartu) dan warna pendukung secara real-time.</p>
+                </div>
+              </div>
+
+              <!-- Preset Tema Warna Cepat -->
+              <div>
+                <label class="block text-[10px] uppercase tracking-wider text-slate-400 mb-2">Pilih Preset Warna Cepat:</label>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="applyThemePreset('#F59E0B', '#38BDF8', '#090c10')"
+                          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-white/10 border border-white/15 text-xs">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#F59E0B]"></span>
+                    <span>Industrial Amber (Default)</span>
+                  </button>
+                  <button type="button" onclick="applyThemePreset('#EF4444', '#3B82F6', '#080c14')"
+                          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-white/10 border border-white/15 text-xs">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#EF4444]"></span>
+                    <span>Energi Merah &amp; Biru</span>
+                  </button>
+                  <button type="button" onclick="applyThemePreset('#10B981', '#38BDF8', '#070e0c')"
+                          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-white/10 border border-white/15 text-xs">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#10B981]"></span>
+                    <span>Bio-Energy Emerald</span>
+                  </button>
+                  <button type="button" onclick="applyThemePreset('#38BDF8', '#F59E0B', '#070b12')"
+                          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-white/10 border border-white/15 text-xs">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#38BDF8]"></span>
+                    <span>Marine Sky Cyan</span>
+                  </button>
+                  <button type="button" onclick="applyThemePreset('#F97316', '#FACC15', '#0c0907')"
+                          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-white/10 border border-white/15 text-xs">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#F97316]"></span>
+                    <span>Heavy Fleet Orange</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Custom Color Pickers -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+                <div class="p-3 rounded-xl bg-slate-900/90 border border-white/10">
+                  <label class="block text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">Warna Aksen Utama (Tombol &amp; Indikator)</label>
+                  <div class="flex items-center gap-2.5">
+                    <input type="color" id="settingPrimaryColor" oninput="syncColorHex('settingPrimaryColor', 'settingPrimaryColorHex')"
+                           class="w-10 h-9 rounded cursor-pointer bg-transparent border-0" />
+                    <input type="text" id="settingPrimaryColorHex" oninput="syncColorPicker('settingPrimaryColorHex', 'settingPrimaryColor')"
+                           class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-white/15 text-xs font-mono uppercase text-white" />
+                  </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-900/90 border border-white/10">
+                  <label class="block text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">Warna Sekunder (Badge Spesifikasi)</label>
+                  <div class="flex items-center gap-2.5">
+                    <input type="color" id="settingSecondaryColor" oninput="syncColorHex('settingSecondaryColor', 'settingSecondaryColorHex')"
+                           class="w-10 h-9 rounded cursor-pointer bg-transparent border-0" />
+                    <input type="text" id="settingSecondaryColorHex" oninput="syncColorPicker('settingSecondaryColorHex', 'settingSecondaryColor')"
+                           class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-white/15 text-xs font-mono uppercase text-white" />
+                  </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-900/90 border border-white/10">
+                  <label class="block text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">Warna Dasar Latar Belakang</label>
+                  <div class="flex items-center gap-2.5">
+                    <input type="color" id="settingBgColor" oninput="syncColorHex('settingBgColor', 'settingBgColorHex')"
+                           class="w-10 h-9 rounded cursor-pointer bg-transparent border-0" />
+                    <input type="text" id="settingBgColorHex" oninput="syncColorPicker('settingBgColorHex', 'settingBgColor')"
+                           class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-white/15 text-xs font-mono uppercase text-white" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kontak & Kata Sandi Admin -->
+            <div class="p-5 rounded-2xl bg-slate-950/70 border border-white/10 space-y-4">
+              <h3 class="text-sm font-bold text-white uppercase tracking-wider">Kontak Operasional &amp; Keamanan Admin</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Kontak WhatsApp / Divisi Niaga</label>
+                  <input type="text" id="settingContact"
+                         class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Kata Sandi Admin</label>
+                  <input type="text" id="settingAdminPassword"
+                         class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-white" />
+                </div>
+              </div>
+
+              <div class="pt-1">
+                <button type="button" onclick="saveGeneralSettings()"
+                        class="px-6 py-3 rounded-xl theme-btn-primary text-slate-950 font-bold text-xs uppercase tracking-wider">
+                  Simpan Identitas, Logo &amp; Tema Warna
+                </button>
+              </div>
+            </div>
+
+            <!-- Backup & Reset -->
+            <div class="p-5 rounded-2xl bg-slate-950/70 border border-white/10 space-y-3">
+              <h3 class="text-sm font-bold theme-text-tech uppercase tracking-wider">Backup, Restore &amp; Reset Data</h3>
+              <p class="text-xs text-slate-400">
+                Ekspor seluruh konten, logo, dan tema warna ke file JSON agar bisa dipindahkan ke komputer/browser lain, atau kembalikan ke pengaturan awal.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-1">
+                <button type="button" onclick="exportCmsJson()"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold uppercase">
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                  <span>Export Backup (JSON)</span>
+                </button>
+
+                <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-300 text-xs font-semibold uppercase">
+                  <i data-lucide="upload" class="w-4 h-4"></i>
+                  <span>Import Backup (JSON)</span>
+                  <input type="file" accept=".json,application/json" onchange="importCmsJson(event)" class="hidden" />
+                </label>
+
+                <button type="button" onclick="confirmResetCms()"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-300 text-xs font-semibold uppercase">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                  <span>Reset ke Default Awal</span>
+                </button>
+              </div>
+              <div id="resetConfirmBox" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-400/30 flex flex-wrap items-center justify-between gap-2 text-xs text-rose-200">
+                <span>Yakin ingin mengembalikan seluruh kartu, logo, warna tema, harga, dan armada ke pengaturan awal?</span>
+                <div class="flex gap-2">
+                  <button type="button" onclick="executeResetCms()" class="px-3 py-1.5 rounded-lg bg-rose-500 text-white font-bold">Ya, Reset</button>
+                  <button type="button" onclick="document.getElementById('resetConfirmBox').classList.add('hidden')" class="px-3 py-1.5 rounded-lg bg-white/10">Batal</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. DEFAULT CMS DATA & STORAGE ENGINE (LOCALSTORAGE PERSISTENCE)
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'nel_cms_data_v1';
+
+    const DEFAULT_CMS_DATA = {
+      settings: {
+        companyName: "NUSANTARA ENERGI LOGISTIK",
+        tagline: "Industrial Fuel Transport & Distribution",
+        logoUrl: "",
+        primaryColor: "#F59E0B",
+        secondaryColor: "#38BDF8",
+        bgColor: "#090c10",
+        contact: "0812-8899-4455 (Divisi Niaga & Operasional)",
+        adminPassword: "admin123",
+        pricePeriod: "Periode: Update Mingguan",
+        priceNote: "*Harga di atas bersifat indikatif dan dapat disesuaikan berdasarkan volume kontrak bulanan, jarak tempuh lokasi bongkar, serta termin pembayaran (CBD / TOP)."
+      },
+      slides: [
+        {
+          id: 1,
+          cardTag: "Layanan Utama",
+          subtitle: "LAYANAN DISTRIBUSI & LOGISTIK",
+          title: "ANGKUTAN BBM INDUSTRI",
+          specBadge: "KBLI 49432 • GPS Tracking 24/7 • Tera Metrologi Resmi",
+          description: "Pengiriman bahan bakar minyak non-subsidi (Solar Industri B35/B40) tepat waktu ke lokasi tambang, perkebunan, proyek konstruksi, pabrik, dan bunker kapal dengan sistem GPS & segel digital.",
+          primaryCta: "Lihat Detail Layanan",
+          actionType: "layanan",
+          secondaryCta: "Minta Penawaran",
+          image: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1920&q=85"
+        },
+        {
+          id: 2,
+          cardTag: "Update Harga",
+          subtitle: "UPDATE HARGA & PENAWARAN",
+          title: "HARGA BBM INDUSTRI",
+          specBadge: "Solar Industri (HSD) • Kontrak & Spot • Franco / Loco",
+          description: "Transparansi harga keekonomian Solar Industri (HSD / B35 / B40) untuk kebutuhan korporasi, sistem kontrak jangka panjang maupun pembelian spot (franco lokasi tujuan atau loco depot).",
+          primaryCta: "Cek Tabel Harga & Simulasi",
+          actionType: "harga",
+          secondaryCta: "Minta Penawaran",
+          image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1920&q=85"
+        },
+        {
+          id: 3,
+          cardTag: "Armada 16 KL",
+          subtitle: "ARMADA KAPASITAS BESAR",
+          title: "TANGKI 16.000 LITER",
+          specBadge: "Kapasitas 16 KL • Heavy Duty 6x4 • Standar HSE & Tera",
+          description: "Unit armada utama untuk suplai volume besar jarak menengah dan jauh. Dilengkapi kompartemen terkalibrasi (TUM), flowmeter akurasi tinggi, dan standar keselamatan penuh (HSE & SIMFIT).",
+          primaryCta: "Spesifikasi Armada",
+          actionType: "armada",
+          secondaryCta: "Pesan Unit 16 KL",
+          image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=85"
+        },
+        {
+          id: 4,
+          cardTag: "Armada 5 & 8 KL",
+          subtitle: "ARMADA AKSES MEDAN BERAT",
+          title: "TANGKI 5 KL & 8 KL",
+          specBadge: "Kapasitas 5 KL & 8 KL • Manuver Medan Berat • Pompa Bongkar Mandiri",
+          description: "Solusi lincah untuk jalur akses tambang sempit, area perkebunan, dan proyek infrastruktur dengan kapasitas pengiriman fleksibel tanpa mengorbankan standar keamanan.",
+          primaryCta: "Spesifikasi Armada",
+          actionType: "armada",
+          secondaryCta: "Pesan Unit 8 KL",
+          image: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1920&q=85"
+        },
+        {
+          id: 5,
+          cardTag: "Legalitas & HSE",
+          subtitle: "KEAMANAN & KEPATUHAN REGULASI",
+          title: "STANDAR HSE & LEGALITAS",
+          specBadge: "Izin Resmi Migas • Driver Bersertifikat • Jaminan Kuantitas",
+          description: "Operasional berizin resmi niaga & pengangkutan migas, armada lulus uji kelayakan keselamatan, driver bersertifikat K3 migas, serta jaminan kualitas dan kuantitas hingga titik serah.",
+          primaryCta: "Hubungi Tim Operasional",
+          actionType: "penawaran",
+          secondaryCta: "Detail Standar K3",
+          image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=85"
+        }
+      ],
+      prices: [
+        { name: "Solar Industri (HSD B35)", spec: "Cetane Min. 48 • Migas", loco: 13450, franco: 13850 },
+        { name: "Biodiesel Industri (B40)", spec: "Mandatori Industri", loco: 13600, franco: 14050 },
+        { name: "Marine Fuel Oil (MFO 180)", spec: "Bunker Kapal & Boiler", loco: 11900, franco: 12350 }
+      ],
+      fleets: [
+        {
+          badge: "KAPASITAS 5 KL",
+          volumeText: "5.000 Liter",
+          title: "LIGHT DUTY TANKER 4x2",
+          desc: "Ideal untuk akses jalan perkotaan sempit, proyek konstruksi dalam kota, genset gedung bertingkat, dan site dengan jembatan timbang terbatas.",
+          compartment: "1 Kompartemen (5.000 L)",
+          pump: "Pompa Gear + Selang 30 Meter",
+          terrain: "Perkotaan & Proyek Sempit",
+          highlight: false
+        },
+        {
+          badge: "KAPASITAS 8 KL",
+          volumeText: "8.000 Liter",
+          title: "MEDIUM TANKER 4x2 / 4x4",
+          desc: "Armada serbaguna dengan ground clearance tinggi untuk jalur perkebunan sawit, jalan hauling tambang, dan proyek infrastruktur daerah.",
+          compartment: "2 Kompartemen (4.000 L + 4.000 L)",
+          pump: "PTO Pump & Digital Flowmeter",
+          terrain: "Perkebunan & Tambang Menengah",
+          highlight: false
+        },
+        {
+          badge: "KAPASITAS 16 KL (POPULER)",
+          volumeText: "16.000 Liter",
+          title: "HEAVY DUTY TRONTON 6x4",
+          desc: "Tulang punggung distribusi BBM industri jarak menengah-jauh untuk pabrik besar, batching plant, pelabuhan bunker, dan main tank tambang.",
+          compartment: "2 Kompartemen (8.000 L + 8.000 L)",
+          pump: "Bottom Loading + Vapor Recovery",
+          terrain: "Lintas Provinsi & Industri Berat",
+          highlight: true
+        },
+        {
+          badge: "KAPASITAS 24 KL",
+          volumeText: "24.000 Liter",
+          title: "HIGH CAPACITY 8x4 / TRAILER",
+          desc: "Efisiensi biaya angkut maksimal per liter untuk kontrak suplai volume besar dari Terminal BBM langsung ke depot penyimpanan klien.",
+          compartment: "3 Kompartemen (8 KL x 3)",
+          pump: "High-Flow Discharge System",
+          terrain: "Jalur Utama & Depot Industri",
+          highlight: false
+        }
+      ]
+    };
+
+    function hexToRgbString(hex) {
+      const clean = (hex || '#F59E0B').replace('#', '');
+      const full = clean.length === 3
+        ? clean.split('').map(c => c + c).join('')
+        : clean.padEnd(6, '0');
+      const num = parseInt(full, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `${r}, ${g}, ${b}`;
+    }
+
+    function applyThemeVariables(primaryHex, secondaryHex, bgHex) {
+      const root = document.documentElement;
+      const p = primaryHex || '#F59E0B';
+      const s = secondaryHex || '#38BDF8';
+      const bg = bgHex || '#090c10';
+
+      root.style.setProperty('--accent-primary', p);
+      root.style.setProperty('--accent-primary-rgb', hexToRgbString(p));
+      root.style.setProperty('--accent-secondary', s);
+      root.style.setProperty('--accent-secondary-rgb', hexToRgbString(s));
+      root.style.setProperty('--bg-surface', bg);
+    }
+
+    function loadCmsState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_CMS_DATA));
+        const parsed = JSON.parse(raw);
+        return {
+          settings: { ...DEFAULT_CMS_DATA.settings, ...(parsed.settings || {}) },
+          slides: Array.isArray(parsed.slides) && parsed.slides.length > 0 ? parsed.slides : JSON.parse(JSON.stringify(DEFAULT_CMS_DATA.slides)),
+          prices: Array.isArray(parsed.prices) && parsed.prices.length > 0 ? parsed.prices : JSON.parse(JSON.stringify(DEFAULT_CMS_DATA.prices)),
+          fleets: Array.isArray(parsed.fleets) && parsed.fleets.length > 0 ? parsed.fleets : JSON.parse(JSON.stringify(DEFAULT_CMS_DATA.fleets))
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_CMS_DATA));
+      }
+    }
+
+    let cmsState = loadCmsState();
+    let isAdminAuthenticated = sessionStorage.getItem('nel_admin_logged_in') === 'true';
+
+    function persistCmsState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cmsState));
+      } catch (e) {
+        showAdminToast('Peringatan: Ukuran gambar terlalu besar untuk penyimpanan browser. Gunakan gambar berukuran lebih kecil.');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 2. STATE & REFERENSI DOM SLIDER
+     * =========================================================================
+     */
+    let currentIndex = 0;
+    let isAnimating = false;
+    let isAutoplay = true;
+    const AUTOPLAY_DURATION = 6000;
+    let progressRaf = null;
+    let progressStartTime = null;
+
+    const activeBgImage = document.getElementById('activeBgImage');
+    const morphLayer = document.getElementById('morphLayer');
+    const cardsTrack = document.getElementById('cardsTrack');
+    const heroTextContainer = document.getElementById('heroTextContainer');
+    const heroLocation = document.getElementById('heroLocation');
+    const heroTitle = document.getElementById('heroTitle');
+    const heroSpecBadge = document.getElementById('heroSpecBadge');
+    const heroDescription = document.getElementById('heroDescription');
+    const primaryCtaBtn = document.getElementById('primaryCtaBtn');
+    const primaryCtaLabel = document.getElementById('primaryCtaLabel');
+    const secondaryCtaBtn = document.getElementById('secondaryCtaBtn');
+    const secondaryCtaLabel = document.getElementById('secondaryCtaLabel');
+    const currentSlideNum = document.getElementById('currentSlideNum');
+    const totalSlideNum = document.getElementById('totalSlideNum');
+    const slideProgressFill = document.getElementById('slideProgressFill');
+    const topProgressBar = document.getElementById('topProgressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const autoplayToggle = document.getElementById('autoplayToggle');
+    const autoplayDot = document.getElementById('autoplayDot');
+    const autoplayLabel = document.getElementById('autoplayLabel');
+
+    /**
+     * =========================================================================
+     * 3. RENDER ANTREAN KARTU DI SISI KANAN
+     * =========================================================================
+     */
+    function getUpcomingItems() {
+      const slides = cmsState.slides;
+      const total = slides.length;
+      const upcoming = [];
+      for (let i = 1; i < total; i++) {
+        const idx = (currentIndex + i) % total;
+        upcoming.push({ slide: slides[idx], actualIndex: idx });
+      }
+      return upcoming;
+    }
+
+    function renderPreviewCards() {
+      cardsTrack.innerHTML = '';
+      const upcomingItems = getUpcomingItems();
+
+      upcomingItems.forEach(({ slide, actualIndex }) => {
+        const card = document.createElement('div');
+        card.className = 'preview-card w-36 h-48 sm:w-44 sm:h-60 xl:w-48 xl:h-64 group';
+        card.dataset.index = actualIndex;
+
+        card.innerHTML = `
+          <img src="${slide.image}"
+               alt="${slide.title}"
+               class="w-full h-full object-cover pointer-events-none"
+               onerror="this.style.opacity='0'" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#070a0f]/95 via-[#070a0f]/35 to-transparent pointer-events-none"></div>
+          <div class="absolute top-3 left-3 pointer-events-none">
+            <span class="px-2 py-0.5 rounded-md bg-slate-950/75 backdrop-blur-sm border border-white/15 text-[9px] font-semibold tracking-wider uppercase text-amber-400">
+              ${slide.cardTag || 'Layanan'}
+            </span>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 p-3.5 sm:p-4 pointer-events-none">
+            <span class="block w-5 h-[2px] bg-accent mb-1.5 rounded-full"></span>
+            <p class="text-[9px] sm:text-[10px] tracking-[0.14em] uppercase text-slate-300 truncate">
+              ${slide.subtitle}
+            </p>
+            <h3 class="font-display uppercase text-base sm:text-lg xl:text-xl leading-tight tracking-wide text-white mt-0.5 line-clamp-2">
+              ${slide.title}
+            </h3>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          if (!isAnimating) {
+            openCardToFullscreen(actualIndex, card);
+          }
+        });
+
+        cardsTrack.appendChild(card);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 4. ANIMASI EXPANDING CARD OPENING (FLIP MORPH TRANSITION)
+     * =========================================================================
+     */
+    function openCardToFullscreen(targetIndex, sourceCardElement = null) {
+      const slides = cmsState.slides;
+      if (isAnimating || targetIndex === currentIndex || !slides[targetIndex]) return;
+      isAnimating = true;
+      resetAutoplayTimer();
+
+      const targetSlide = slides[targetIndex];
+
+      if (!sourceCardElement) {
+        sourceCardElement = cardsTrack.querySelector(`[data-index="${targetIndex}"]`) || cardsTrack.firstElementChild;
+      }
+
+      const rect = sourceCardElement
+        ? sourceCardElement.getBoundingClientRect()
+        : {
+            top: window.innerHeight * 0.55,
+            left: window.innerWidth * 0.65,
+            width: 180,
+            height: 240
+          };
+
+      if (sourceCardElement) {
+        sourceCardElement.style.opacity = '0';
+      }
+
+      const clone = document.createElement('div');
+      clone.className = 'expanding-card-clone';
+      clone.style.top = `${rect.top}px`;
+      clone.style.left = `${rect.left}px`;
+      clone.style.width = `${rect.width}px`;
+      clone.style.height = `${rect.height}px`;
+      clone.style.borderRadius = '18px';
+
+      clone.innerHTML = `
+        <img src="${targetSlide.image}"
+             alt="${targetSlide.title}"
+             class="w-full h-full object-cover"
+             onerror="this.style.opacity='0'" />
+        <div class="clone-overlay"></div>
+      `;
+
+      morphLayer.appendChild(clone);
+      heroTextContainer.classList.remove('reveal-active');
+
+      void clone.offsetWidth;
+
+      requestAnimationFrame(() => {
+        clone.style.top = '0px';
+        clone.style.left = '0px';
+        clone.style.width = '100vw';
+        clone.style.height = '100vh';
+        clone.style.borderRadius = '0px';
+        clone.classList.add('is-expanded');
+      });
+
+      setTimeout(() => {
+        currentIndex = targetIndex;
+        updateHeroContent(targetSlide);
+        heroTextContainer.classList.add('reveal-active');
+      }, 360);
+
+      setTimeout(() => {
+        activeBgImage.style.opacity = '1';
+        activeBgImage.src = targetSlide.image;
+        renderPreviewCards();
+        morphLayer.innerHTML = '';
+        isAnimating = false;
+        startAutoplayTimer();
+      }, 860);
+    }
+
+    /**
+     * =========================================================================
+     * 5. PEMBARUAN TEKS, CTA, & INDIKATOR SLIDE
+     * =========================================================================
+     */
+    function triggerSlideAction(slide) {
+      const action = slide.actionType || 'layanan';
+      if (action === 'harga') openModal('priceModal');
+      else if (action === 'armada') openModal('fleetModal');
+      else if (action === 'penawaran') openModal('rfqModal');
+      else openServiceModal(slide.subtitle, slide.title, slide.description);
+    }
+
+    function updateHeroContent(slide) {
+      const slides = cmsState.slides;
+      heroLocation.textContent = slide.subtitle;
+      heroTitle.textContent = slide.title;
+      heroSpecBadge.textContent = slide.specBadge || 'KBLI 49432 • GPS Tracking 24/7 • Tera Metrologi Resmi';
+      heroDescription.textContent = slide.description;
+
+      primaryCtaLabel.textContent = slide.primaryCta || 'Lihat Detail';
+      primaryCtaBtn.onclick = () => triggerSlideAction(slide);
+
+      secondaryCtaLabel.textContent = slide.secondaryCta || 'Minta Penawaran';
+      secondaryCtaBtn.onclick = () => openModal('rfqModal');
+
+      const formattedCurrent = String(currentIndex + 1).padStart(2, '0');
+      const formattedTotal = String(slides.length).padStart(2, '0');
+      currentSlideNum.textContent = formattedCurrent;
+      totalSlideNum.textContent = formattedTotal;
+
+      const progressPercent = ((currentIndex + 1) / slides.length) * 100;
+      slideProgressFill.style.width = `${progressPercent}%`;
+    }
+
+    function goNext() {
+      const total = cmsState.slides.length;
+      if (isAnimating || total <= 1) return;
+      const nextIndex = (currentIndex + 1) % total;
+      const firstCard = cardsTrack.firstElementChild;
+      openCardToFullscreen(nextIndex, firstCard);
+    }
+
+    function goPrev() {
+      const total = cmsState.slides.length;
+      if (isAnimating || total <= 1) return;
+      const prevIndex = (currentIndex - 1 + total) % total;
+      const matchingCard = cardsTrack.querySelector(`[data-index="${prevIndex}"]`);
+      openCardToFullscreen(prevIndex, matchingCard);
+    }
+
+    /**
+     * =========================================================================
+     * 6. AUTO-PLAY & TOP PROGRESS BAR
+     * =========================================================================
+     */
+    function isAnyModalOpen() {
+      return ['serviceDetailModal', 'priceModal', 'fleetModal', 'rfqModal', 'adminLoginModal', 'adminCmsModal'].some(
+        id => !document.getElementById(id).classList.contains('hidden')
+      );
+    }
+
+    function startAutoplayTimer() {
+      resetAutoplayTimer();
+      if (!isAutoplay || cmsState.slides.length <= 1) return;
+
+      progressStartTime = performance.now();
+
+      function updateBar(now) {
+        if (!isAutoplay || isAnimating) return;
+        if (isAnyModalOpen()) {
+          progressStartTime = now;
+          progressRaf = requestAnimationFrame(updateBar);
+          return;
+        }
+        const elapsed = now - progressStartTime;
+        const ratio = Math.min(elapsed / AUTOPLAY_DURATION, 1);
+        topProgressBar.style.transform = `scaleX(${ratio})`;
+
+        if (ratio < 1) {
+          progressRaf = requestAnimationFrame(updateBar);
+        } else {
+          goNext();
+        }
+      }
+
+      progressRaf = requestAnimationFrame(updateBar);
+    }
+
+    function resetAutoplayTimer() {
+      if (progressRaf) cancelAnimationFrame(progressRaf);
+      topProgressBar.style.transform = 'scaleX(0)';
+    }
+
+    autoplayToggle.addEventListener('click', () => {
+      isAutoplay = !isAutoplay;
+      if (isAutoplay) {
+        autoplayDot.classList.remove('bg-white/40');
+        autoplayDot.classList.add('bg-accent', 'animate-pulse');
+        autoplayLabel.textContent = 'Auto';
+        startAutoplayTimer();
+      } else {
+        autoplayDot.classList.remove('bg-accent', 'animate-pulse');
+        autoplayDot.classList.add('bg-white/40');
+        autoplayLabel.textContent = 'Paused';
+        resetAutoplayTimer();
+      }
+    });
+
+    /**
+     * =========================================================================
+     * 7. EVENT LISTENERS: TOMBOL, KEYBOARD & SWIPE / DRAG
+     * =========================================================================
+     */
+    nextBtn.addEventListener('click', goNext);
+    prevBtn.addEventListener('click', goPrev);
+
+    window.addEventListener('keydown', (e) => {
+      if (isAnyModalOpen()) {
+        if (e.key === 'Escape') {
+          ['serviceDetailModal', 'priceModal', 'fleetModal', 'rfqModal', 'adminLoginModal', 'adminCmsModal'].forEach(closeModal);
+        }
+        return;
+      }
+      if (e.key === 'ArrowRight') goNext();
+      if (e.key === 'ArrowLeft') goPrev();
+    });
+
+    let pointerStartX = 0;
+    let pointerStartY = 0;
+    let isPointerDown = false;
+    const heroContainer = document.getElementById('heroContainer');
+
+    heroContainer.addEventListener('touchstart', (e) => {
+      if (isAnyModalOpen()) return;
+      pointerStartX = e.touches[0].clientX;
+      pointerStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    heroContainer.addEventListener('touchend', (e) => {
+      if (isAnyModalOpen()) return;
+      const deltaX = e.changedTouches[0].clientX - pointerStartX;
+      const deltaY = e.changedTouches[0].clientY - pointerStartY;
+      handleSwipeGesture(deltaX, deltaY);
+    }, { passive: true });
+
+    heroContainer.addEventListener('mousedown', (e) => {
+      if (isAnyModalOpen() || e.target.closest('button') || e.target.closest('.preview-card')) return;
+      isPointerDown = true;
+      pointerStartX = e.clientX;
+      pointerStartY = e.clientY;
+    });
+
+    window.addEventListener('mouseup', (e) => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      const deltaX = e.clientX - pointerStartX;
+      const deltaY = e.clientY - pointerStartY;
+      handleSwipeGesture(deltaX, deltaY);
+    });
+
+    function handleSwipeGesture(deltaX, deltaY) {
+      const SWIPE_THRESHOLD = 45;
+      if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > SWIPE_THRESHOLD) {
+        if (deltaX < 0) goNext();
+        else goPrev();
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 8. RENDER DINAMIS IDENTITAS, TEMA WARNA, HARGA & ARMADA TANGKI
+     * =========================================================================
+     */
+    function renderCompanyBrandAndTheme() {
+      const s = cmsState.settings;
+      applyThemeVariables(s.primaryColor, s.secondaryColor, s.bgColor);
+
+      document.getElementById('brandNameDisplay').textContent = s.companyName;
+      document.getElementById('brandTaglineDisplay').textContent = s.tagline;
+      document.title = `${s.companyName} — ${s.tagline}`;
+
+      const logoImg = document.getElementById('brandCustomLogo');
+      const defaultIcon = document.getElementById('brandDefaultIcon');
+      if (s.logoUrl && s.logoUrl.trim() !== '') {
+        logoImg.src = s.logoUrl.trim();
+        logoImg.classList.remove('hidden');
+        defaultIcon.classList.add('hidden');
+      } else {
+        logoImg.src = '';
+        logoImg.classList.add('hidden');
+        defaultIcon.classList.remove('hidden');
+      }
+    }
+
+    function renderPublicSiteData() {
+      renderCompanyBrandAndTheme();
+
+      // Tabel Harga & Select Kalkulator
+      document.getElementById('pricePeriodBadge').textContent = cmsState.settings.pricePeriod;
+      document.getElementById('priceFooterNote').textContent = cmsState.settings.priceNote;
+
+      const priceTableBody = document.getElementById('priceTableBody');
+      const calcFuelType = document.getElementById('calcFuelType');
+      priceTableBody.innerHTML = '';
+      calcFuelType.innerHTML = '';
+
+      cmsState.prices.forEach((item) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-white/5 transition-colors';
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-semibold text-white">${item.name}</td>
+          <td class="py-3 px-4 text-slate-300 text-xs">${item.spec}</td>
+          <td class="py-3 px-4 font-mono theme-text-accent font-semibold">Rp ${Number(item.loco).toLocaleString('id-ID')}</td>
+          <td class="py-3 px-4 font-mono theme-text-tech font-semibold">Rp ${Number(item.franco).toLocaleString('id-ID')}</td>
+        `;
+        priceTableBody.appendChild(tr);
+
+        const opt = document.createElement('option');
+        opt.value = item.loco;
+        opt.textContent = `${item.name} (Rp ${Number(item.loco).toLocaleString('id-ID')}/L)`;
+        calcFuelType.appendChild(opt);
+      });
+
+      calculateFuelCost();
+
+      // Grid Armada Tangki
+      const fleetGrid = document.getElementById('fleetGridContainer');
+      fleetGrid.innerHTML = '';
+
+      cmsState.fleets.forEach((f) => {
+        const card = document.createElement('div');
+        const borderClass = f.highlight
+          ? 'border-accent/60 bg-white/[0.07]'
+          : 'border-white/10 bg-white/5';
+        card.className = `p-5 rounded-xl border ${borderClass} flex flex-col justify-between space-y-3`;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-md border theme-badge-accent text-[10px] font-bold uppercase tracking-wider">
+                ${f.badge}
+              </span>
+              <span class="font-display text-xl tracking-wide theme-text-tech">${f.volumeText}</span>
+            </div>
+            <h3 class="font-display text-2xl tracking-wide text-white uppercase mb-1.5">${f.title}</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-3">${f.desc}</p>
+          </div>
+          <div class="pt-3 border-t border-white/10 space-y-1.5 text-[11px] text-slate-300">
+            <div class="flex justify-between"><span class="text-slate-400">Kompartemen:</span><span class="font-medium text-white">${f.compartment}</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Sistem Bongkar:</span><span class="font-medium text-white">${f.pump}</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Medan Operasi:</span><span class="font-medium theme-text-accent">${f.terrain}</span></div>
+          </div>
+        `;
+        fleetGrid.appendChild(card);
+      });
+
+      // Sinkronkan Active Slide & Kartu Preview
+      if (currentIndex >= cmsState.slides.length) {
+        currentIndex = 0;
+      }
+      const activeSlide = cmsState.slides[currentIndex];
+      if (activeSlide) {
+        activeBgImage.style.opacity = '1';
+        activeBgImage.src = activeSlide.image;
+        updateHeroContent(activeSlide);
+      }
+      renderPreviewCards();
+      lucide.createIcons();
+    }
+
+    // --- TAB 4: IDENTITAS, LOGO, WARNA TEMA & BACKUP JSON ---
+    function loadGeneralSettingsForm() {
+      const s = cmsState.settings;
+      document.getElementById('settingCompanyName').value = s.companyName;
+      document.getElementById('settingTagline').value = s.tagline;
+      document.getElementById('settingLogoUrl').value = s.logoUrl || '';
+      previewAdminLogoUrl(s.logoUrl || '');
+
+      const pColor = s.primaryColor || '#F59E0B';
+      const sColor = s.secondaryColor || '#38BDF8';
+      const bColor = s.bgColor || '#090c10';
+
+      document.getElementById('settingPrimaryColor').value = pColor;
+      document.getElementById('settingPrimaryColorHex').value = pColor.toUpperCase();
+      document.getElementById('settingSecondaryColor').value = sColor;
+      document.getElementById('settingSecondaryColorHex').value = sColor.toUpperCase();
+      document.getElementById('settingBgColor').value = bColor;
+      document.getElementById('settingBgColorHex').value = bColor.toUpperCase();
+
+      document.getElementById('settingContact').value = s.contact;
+      document.getElementById('settingAdminPassword').value = s.adminPassword;
+    }
+
+    function previewAdminLogoUrl(url) {
+      const img = document.getElementById('adminLogoPreviewImg');
+      const icon = document.getElementById('adminLogoDefaultIcon');
+      if (url && url.trim() !== '') {
+        img.src = url.trim();
+        img.classList.remove('hidden');
+        icon.classList.add('hidden');
+      } else {
+        img.src = '';
+        img.classList.add('hidden');
+        icon.classList.remove('hidden');
+      }
+    }
+
+    function resetCompanyLogo() {
+      document.getElementById('settingLogoUrl').value = '';
+      previewAdminLogoUrl('');
+      showAdminToast('Logo dikembalikan ke ikon bawaan. Klik Simpan untuk menerapkan.');
+    }
+
+    function handleCompanyLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const MAX_SIZE = 256;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > MAX_SIZE || height > MAX_SIZE) {
+            if (width > height) {
+              height = Math.round((height * MAX_SIZE) / width);
+              width = MAX_SIZE;
+            } else {
+              width = Math.round((width * MAX_SIZE) / height);
+              height = MAX_SIZE;
+            }
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          // Gunakan PNG agar logo transparan tetap terjaga
+          const logoDataUrl = canvas.toDataURL('image/png');
+          document.getElementById('settingLogoUrl').value = logoDataUrl;
+          previewAdminLogoUrl(logoDataUrl);
+          showAdminToast('Logo perusahaan siap diterapkan! Klik Simpan.');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function syncColorHex(pickerId, hexInputId) {
+      const val = document.getElementById(pickerId).value.toUpperCase();
+      document.getElementById(hexInputId).value = val;
+      livePreviewThemeFromInputs();
+    }
+
+    function syncColorPicker(hexInputId, pickerId) {
+      let val = document.getElementById(hexInputId).value.trim();
+      if (!val.startsWith('#')) val = '#' + val;
+      if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+        document.getElementById(pickerId).value = val;
+        livePreviewThemeFromInputs();
+      }
+    }
+
+    function applyThemePreset(primary, secondary, bg) {
+      document.getElementById('settingPrimaryColor').value = primary;
+      document.getElementById('settingPrimaryColorHex').value = primary.toUpperCase();
+      document.getElementById('settingSecondaryColor').value = secondary;
+      document.getElementById('settingSecondaryColorHex').value = secondary.toUpperCase();
+      document.getElementById('settingBgColor').value = bg;
+      document.getElementById('settingBgColorHex').value = bg.toUpperCase();
+      livePreviewThemeFromInputs();
+      showAdminToast('Preset warna diterapkan secara pratinjau. Klik Simpan untuk menyimpan permanen.');
+    }
+
+    function livePreviewThemeFromInputs() {
+      const p = document.getElementById('settingPrimaryColor').value;
+      const s = document.getElementById('settingSecondaryColor').value;
+      const bg = document.getElementById('settingBgColor').value;
+      applyThemeVariables(p, s, bg);
+    }
+
+    function saveGeneralSettings() {
+      const newPass = document.getElementById('settingAdminPassword').value.trim();
+      if (newPass.length < 4) {
+        showAdminToast('Kata sandi admin minimal 4 karakter.');
+        return;
+      }
+      cmsState.settings.companyName = document.getElementById('settingCompanyName').value.trim() || DEFAULT_CMS_DATA.settings.companyName;
+      cmsState.settings.tagline = document.getElementById('settingTagline').value.trim() || DEFAULT_CMS_DATA.settings.tagline;
+      cmsState.settings.logoUrl = document.getElementById('settingLogoUrl').value.trim();
+      cmsState.settings.primaryColor = document.getElementById('settingPrimaryColor').value;
+      cmsState.settings.secondaryColor = document.getElementById('settingSecondaryColor').value;
+      cmsState.settings.bgColor = document.getElementById('settingBgColor').value;
+      cmsState.settings.contact = document.getElementById('settingContact').value.trim();
+      cmsState.settings.adminPassword = newPass;
+
+      persistCmsState();
+      renderPublicSiteData();
+      showAdminToast('Identitas perusahaan, logo & tema warna berhasil disimpan!');
+    }
+
+    /**
+     * =========================================================================
+     * 9. LOGIKA MODAL PUBLIK (DETAIL, HARGA, KALKULATOR, ARMADA & RFQ)
+     * =========================================================================
+     */
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openServiceModal(tag, title, desc) {
+      document.getElementById('detailModalTag').textContent = tag;
+      document.getElementById('detailModalTitle').textContent = title;
+      document.getElementById('detailModalDesc').textContent = desc;
+      openModal('serviceDetailModal');
+    }
+
+    ['serviceDetailModal', 'priceModal', 'fleetModal', 'rfqModal', 'adminLoginModal', 'adminCmsModal'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('click', (e) => {
+        if (e.target === el) closeModal(id);
+      });
+    });
+
+    function calculateFuelCost() {
+      const fuelSelect = document.getElementById('calcFuelType');
+      const basePrice = Number(fuelSelect.value || 13450);
+      const volume = Number(document.getElementById('calcVolume').value || 8000);
+      const deliveryFee = Number(document.getElementById('calcDelivery').value || 0);
+      const total = (basePrice + deliveryFee) * volume;
+      document.getElementById('calcTotalOutput').textContent =
+        'Rp ' + total.toLocaleString('id-ID');
+    }
+
+    function applyCalcToRfq() {
+      const volSelect = document.getElementById('calcVolume');
+      const volVal = Number(volSelect.value);
+      const rfqVol = document.getElementById('rfqVolume');
+      if (volVal === 5000) rfqVol.value = "5.000 Liter (5 KL)";
+      else if (volVal === 8000) rfqVol.value = "8.000 Liter (8 KL)";
+      else if (volVal === 16000) rfqVol.value = "16.000 Liter (16 KL)";
+      else if (volVal === 24000) rfqVol.value = "24.000 Liter (24 KL)";
+      else rfqVol.value = "> 50.000 Liter / Bulan";
+
+      closeModal('priceModal');
+      openModal('rfqModal');
+    }
+
+    function handleRfqSubmit(e) {
+      e.preventDefault();
+      const company = document.getElementById('rfqCompany').value;
+      const pic = document.getElementById('rfqPic').value;
+      const service = document.getElementById('rfqService').value;
+      const volume = document.getElementById('rfqVolume').value;
+      const destination = document.getElementById('rfqDestination').value;
+
+      const summary = `Terima kasih Bapak/Ibu ${pic} (${company}). Permintaan ${service} dengan volume ${volume} untuk tujuan pengiriman ${destination} telah diteruskan ke Divisi Niaga & Operasional kami.`;
+      document.getElementById('rfqSummaryText').textContent = summary;
+      document.getElementById('rfqContactInfo').textContent = `Hotline Operasional: ${cmsState.settings.contact}`;
+      document.getElementById('rfqForm').classList.add('hidden');
+      document.getElementById('rfqSuccessBox').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function resetRfqForm() {
+      document.getElementById('rfqForm').reset();
+      document.getElementById('rfqForm').classList.remove('hidden');
+      document.getElementById('rfqSuccessBox').classList.add('hidden');
+    }
+
+    /**
+     * =========================================================================
+     * 10. ADMIN CMS CONTROLLER (LOGIN, CRUD SLIDE, HARGA, ARMADA & BACKUP)
+     * =========================================================================
+     */
+    function handleAdminButtonClick() {
+      if (isAdminAuthenticated) {
+        openAdminDashboard();
+      } else {
+        document.getElementById('adminPasswordInput').value = '';
+        document.getElementById('adminLoginError').classList.add('hidden');
+        openModal('adminLoginModal');
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const inputPass = document.getElementById('adminPasswordInput').value;
+      if (inputPass === cmsState.settings.adminPassword) {
+        isAdminAuthenticated = true;
+        sessionStorage.setItem('nel_admin_logged_in', 'true');
+        closeModal('adminLoginModal');
+        openAdminDashboard();
+      } else {
+        document.getElementById('adminLoginError').classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminAuthenticated = false;
+      sessionStorage.removeItem('nel_admin_logged_in');
+      closeModal('adminCmsModal');
+    }
+
+    function openAdminDashboard() {
+      renderAdminCardsList();
+      renderAdminPricesList();
+      renderAdminFleetList();
+      loadGeneralSettingsForm();
+      openModal('adminCmsModal');
+    }
+
+    function showAdminToast(message) {
+      const toast = document.getElementById('adminToast');
+      document.getElementById('adminToastMsg').textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`adminTab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.classList.remove('border-amber-400', 'text-amber-400', 'font-bold');
+        btn.classList.add('border-transparent', 'text-slate-400', 'font-semibold');
+      });
+
+      const activeBtn = document.getElementById(`tabBtn-${tabName}`);
+      activeBtn.classList.remove('border-transparent', 'text-slate-400', 'font-semibold');
+      activeBtn.classList.add('border-amber-400', 'text-amber-400', 'font-bold');
+    }
+
+    // --- TAB 1: CRUD KARTU SLIDE ---
+    function renderAdminCardsList() {
+      const container = document.getElementById('adminCardsList');
+      container.innerHTML = '';
+
+      cmsState.slides.forEach((slide, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-950/70 border border-white/10 hover:border-white/25 transition-colors';
+        row.innerHTML = `
+          <div class="flex items-center gap-3.5 min-w-0">
+            <img src="${slide.image}" alt="${slide.title}"
+                 class="w-16 h-12 rounded-lg object-cover bg-slate-800 shrink-0 border border-white/10" />
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 uppercase">
+                  #${idx + 1} • ${slide.cardTag || 'Kartu'}
+                </span>
+                <span class="text-[10px] text-slate-400 truncate uppercase">${slide.subtitle}</span>
+              </div>
+              <h4 class="font-display text-xl tracking-wide text-white truncate mt-0.5">${slide.title}</h4>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+            <button type="button" onclick="moveSlide(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}
+                    title="Geser Naik"
+                    class="p-2 rounded-lg bg-white/5 hover:bg-white/15 disabled:opacity-30 text-slate-300">
+              <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+            </button>
+            <button type="button" onclick="moveSlide(${idx}, 1)" ${idx === cmsState.slides.length - 1 ? 'disabled' : ''}
+                    title="Geser Turun"
+                    class="p-2 rounded-lg bg-white/5 hover:bg-white/15 disabled:opacity-30 text-slate-300">
+              <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+            </button>
+            <button type="button" onclick="openSlideFormModal(${idx})"
+                    class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-300 text-xs font-semibold">
+              Edit
+            </button>
+            <button type="button" onclick="deleteSlide(${idx})"
+                    class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-300 text-xs font-semibold">
+              Hapus
+            </button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+      lucide.createIcons();
+    }
+
+    function openSlideFormModal(index) {
+      const box = document.getElementById('slideEditorBox');
+      document.getElementById('editSlideIndex').value = index;
+
+      if (index >= 0 && cmsState.slides[index]) {
+        const s = cmsState.slides[index];
+        document.getElementById('slideEditorHeading').textContent = `EDIT KARTU #${index + 1}`;
+        document.getElementById('fieldCardTag').value = s.cardTag || '';
+        document.getElementById('fieldSubtitle').value = s.subtitle || '';
+        document.getElementById('fieldTitle').value = s.title || '';
+        document.getElementById('fieldSpecBadge').value = s.specBadge || '';
+        document.getElementById('fieldDescription').value = s.description || '';
+        document.getElementById('fieldPrimaryCta').value = s.primaryCta || 'Lihat Detail';
+        document.getElementById('fieldActionType').value = s.actionType || 'layanan';
+        document.getElementById('fieldImageUrl').value = s.image || '';
+        document.getElementById('slideFormImgPreview').src = s.image || '';
+      } else {
+        document.getElementById('slideEditorHeading').textContent = 'TAMBAH KARTU SLIDE BARU';
+        document.getElementById('fieldCardTag').value = 'Layanan Baru';
+        document.getElementById('fieldSubtitle').value = 'DISTRIBUSI & TRANSPORTIR BBM';
+        document.getElementById('fieldTitle').value = '';
+        document.getElementById('fieldSpecBadge').value = 'GPS Tracking 24/7 • Tera Metrologi Resmi';
+        document.getElementById('fieldDescription').value = '';
+        document.getElementById('fieldPrimaryCta').value = 'Lihat Detail Layanan';
+        document.getElementById('fieldActionType').value = 'layanan';
+        const defaultImg = 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1920&q=85';
+        document.getElementById('fieldImageUrl').value = defaultImg;
+        document.getElementById('slideFormImgPreview').src = defaultImg;
+      }
+
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      lucide.createIcons();
+    }
+
+    function closeSlideFormModal() {
+      document.getElementById('slideEditorBox').classList.add('hidden');
+    }
+
+    function previewSlideImageInput(url) {
+      if (url && url.trim()) {
+        document.getElementById('slideFormImgPreview').src = url.trim();
+      }
+    }
+
+    // Kompresi gambar yang di-upload agar muat di localStorage dengan kualitas tajam
+    function handleSlideImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 1400;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > MAX_WIDTH) {
+            height = Math.round((height * MAX_WIDTH) / width);
+            width = MAX_WIDTH;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById('fieldImageUrl').value = compressedDataUrl;
+          document.getElementById('slideFormImgPreview').src = compressedDataUrl;
+          showAdminToast('Gambar berhasil dimuat & dioptimalkan!');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveSlideFromForm() {
+      const idx = Number(document.getElementById('editSlideIndex').value);
+      const title = document.getElementById('fieldTitle').value.trim();
+      const subtitle = document.getElementById('fieldSubtitle').value.trim();
+      const description = document.getElementById('fieldDescription').value.trim();
+      const image = document.getElementById('fieldImageUrl').value.trim();
+
+      if (!title || !subtitle || !description || !image) {
+        showAdminToast('Mohon lengkapi Subjudul, Judul, Deskripsi, dan Gambar kartu.');
+        return;
+      }
+
+      const slideObj = {
+        id: idx >= 0 ? cmsState.slides[idx].id : Date.now(),
+        cardTag: document.getElementById('fieldCardTag').value.trim() || 'Layanan',
+        subtitle: subtitle,
+        title: title,
+        specBadge: document.getElementById('fieldSpecBadge').value.trim(),
+        description: description,
+        primaryCta: document.getElementById('fieldPrimaryCta').value.trim() || 'Lihat Detail',
+        actionType: document.getElementById('fieldActionType').value,
+        secondaryCta: 'Minta Penawaran',
+        image: image
+      };
+
+      if (idx >= 0) {
+        cmsState.slides[idx] = slideObj;
+        currentIndex = idx;
+      } else {
+        cmsState.slides.push(slideObj);
+        currentIndex = cmsState.slides.length - 1;
+      }
+
+      persistCmsState();
+      renderAdminCardsList();
+      renderPublicSiteData();
+      closeSlideFormModal();
+      showAdminToast('Kartu slide berhasil disimpan & langsung diterapkan!');
+    }
+
+    function moveSlide(index, direction) {
+      const target = index + direction;
+      if (target < 0 || target >= cmsState.slides.length) return;
+      const temp = cmsState.slides[index];
+      cmsState.slides[index] = cmsState.slides[target];
+      cmsState.slides[target] = temp;
+      currentIndex = 0;
+
+      persistCmsState();
+      renderAdminCardsList();
+      renderPublicSiteData();
+      showAdminToast('Urutan kartu diperbarui.');
+    }
+
+    function deleteSlide(index) {
+      if (cmsState.slides.length <= 2) {
+        showAdminToast('Minimal harus menyisakan 2 kartu agar animasi slider tetap berjalan.');
+        return;
+      }
+      cmsState.slides.splice(index, 1);
+      currentIndex = 0;
+      persistCmsState();
+      renderAdminCardsList();
+      renderPublicSiteData();
+      showAdminToast('Kartu slide berhasil dihapus.');
+    }
+
+    // --- TAB 2: KELOLA HARGA BBM ---
+    function renderAdminPricesList() {
+      document.getElementById('adminPricePeriod').value = cmsState.settings.pricePeriod;
+      document.getElementById('adminPriceNote').value = cmsState.settings.priceNote;
+
+      const list = document.getElementById('adminPricesList');
+      list.innerHTML = '';
+
+      cmsState.prices.forEach((p, idx) => {
+        const item = document.createElement('div');
+        item.className = 'p-4 rounded-xl bg-slate-950/70 border border-white/10 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end';
+        item.innerHTML = `
+          <div class="sm:col-span-4">
+            <label class="block text-[10px] uppercase text-slate-400 mb-1">Nama Produk BBM</label>
+            <input type="text" data-price-field="name" data-idx="${idx}" value="${p.name}"
+                   class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-white" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[10px] uppercase text-slate-400 mb-1">Spesifikasi</label>
+            <input type="text" data-price-field="spec" data-idx="${idx}" value="${p.spec}"
+                   class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-white" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[10px] uppercase text-slate-400 mb-1">Loco (Rp/L)</label>
+            <input type="number" data-price-field="loco" data-idx="${idx}" value="${p.loco}"
+                   class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-white" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[10px] uppercase text-slate-400 mb-1">Franco (Rp/L)</label>
+            <input type="number" data-price-field="franco" data-idx="${idx}" value="${p.franco}"
+                   class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-white/15 text-xs text-white" />
+          </div>
+          <div class="sm:col-span-1 flex justify-end">
+            <button type="button" onclick="removePriceRow(${idx})" title="Hapus Produk"
+                    class="p-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+      lucide.createIcons();
+    }
+
+    function addNewPriceRow() {
+      cmsState.prices.push({
+        name: "Pertamina Dex / Gasoil",
+        spec: "Low Sulfur • Industri",
+        loco: 14200,
+        franco: 14600
+      });
+      renderAdminPricesList();
+    }
+
+    function removePriceRow(idx) {
+      if (cmsState.prices.length <= 1) {
+        showAdminToast('Minimal harus ada 1 produk BBM.');
+        return;
+      }
+      cmsState.prices.splice(idx, 1);
+      renderAdminPricesList();
+    }
+
+    function savePricesFromAdmin() {
+      cmsState.settings.pricePeriod = document.getElementById('adminPricePeriod').value.trim();
+      cmsState.settings.priceNote = document.getElementById('adminPriceNote').value.trim();
+
+      const updatedPrices = cmsState.prices.map((item, idx) => {
+        const name = document.querySelector(`[data-price-field="name"][data-idx="${idx}"]`).value.trim();
+        const spec = document.querySelector(`[data-price-field="spec"][data-idx="${idx}"]`).value.trim();
+        const loco = Number(document.querySelector(`[data-price-field="loco"][data-idx="${idx}"]`).value) || 0;
+        const franco = Number(document.querySelector(`[data-price-field="franco"][data-idx="${idx}"]`).value) || 0;
+        return { name, spec, loco, franco };
+      });
+
+      cmsState.prices = updatedPrices;
+      persistCmsState();
+      renderPublicSiteData();
+      showAdminToast('Daftar harga BBM & kalkulator berhasil diperbarui!');
+    }
+
+    // --- TAB 3: KELOLA ARMADA TANGKI ---
+    function renderAdminFleetList() {
+      const list = document.getElementById('adminFleetList');
+      list.innerHTML = '';
+
+      cmsState.fleets.forEach((f, idx) => {
+        const item = document.createElement('div');
+        item.className = 'p-4 rounded-xl bg-slate-950/70 border border-white/10 space-y-3';
+        item.innerHTML = `
+          <div class="flex items-center justify-between border-b border-white/10 pb-2">
+            <span class="text-xs font-bold text-amber-400 uppercase">Unit Armada #${idx + 1}</span>
+            <button type="button" onclick="removeFleetRow(${idx})"
+                    class="text-xs text-rose-400 hover:text-rose-300">Hapus Unit</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[10px] uppercase text-slate-400 mb-1">Badge Kapasitas</label>
+              <input type="text" data-fleet-field="badge" data-idx="${idx}" value="${f.badge}"
+                     class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-white/15 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase text-slate-400 mb-1">Volume (Liter)</label>
+              <input type="text" data-fleet-field="volumeText" data-idx="${idx}" value="${f.volumeText}"
+                     class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-white/15 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase text-slate-400 mb-1">Nama Tipe Kendaraan</label>
+              <input type="text" data-fleet-field="title" data-idx="${idx}" value="${f.title}"
+                     class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-white/15 text-xs text-white" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase text-slate-400 mb-1">Deskripsi Kegunaan</label>
+            <input type="text" data-fleet-field="desc" data-idx="${idx}" value="${f.desc}"
+                   class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-white/15 text-xs text-white" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[10px] uppercase text-slate-400 mb-1">Kompartemen</label>
+              <input type="text" data-fleet-field="compartment" data-idx="${idx}" value="${f.compartment}"
+                     class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-white/15 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase text-slate-400 mb-1">Fitur Bongkar</label>
+              <input type="text" data-fleet-field="pump" data-idx="${idx}" value="${f.pump}"
+                     class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-white/15 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase text-slate-400 mb-1">Medan Operasi</label>
+              <input type="text" data-fleet-field="terrain" data-idx="${idx}" value="${f.terrain}"
+                     class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-white/15 text-xs text-white" />
+            </div>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    function addNewFleetRow() {
+      cmsState.fleets.push({
+        badge: "KAPASITAS 32 KL",
+        volumeText: "32.000 Liter",
+        title: "SEMI TRAILER TANKER",
+        desc: "Pengiriman volume ekstra besar antar terminal depot dengan efisiensi tinggi.",
+        compartment: "4 Kompartemen (8 KL x 4)",
+        pump: "Bottom Loading & High Flow Pump",
+        terrain: "Jalur Lintas Utama & Depot",
+        highlight: false
+      });
+      renderAdminFleetList();
+    }
+
+    function removeFleetRow(idx) {
+      if (cmsState.fleets.length <= 1) {
+        showAdminToast('Minimal harus ada 1 unit armada.');
+        return;
+      }
+      cmsState.fleets.splice(idx, 1);
+      renderAdminFleetList();
+    }
+
+    function saveFleetFromAdmin() {
+      cmsState.fleets = cmsState.fleets.map((f, idx) => ({
+        badge: document.querySelector(`[data-fleet-field="badge"][data-idx="${idx}"]`).value.trim(),
+        volumeText: document.querySelector(`[data-fleet-field="volumeText"][data-idx="${idx}"]`).value.trim(),
+        title: document.querySelector(`[data-fleet-field="title"][data-idx="${idx}"]`).value.trim(),
+        desc: document.querySelector(`[data-fleet-field="desc"][data-idx="${idx}"]`).value.trim(),
+        compartment: document.querySelector(`[data-fleet-field="compartment"][data-idx="${idx}"]`).value.trim(),
+        pump: document.querySelector(`[data-fleet-field="pump"][data-idx="${idx}"]`).value.trim(),
+        terrain: document.querySelector(`[data-fleet-field="terrain"][data-idx="${idx}"]`).value.trim(),
+        highlight: f.highlight || false
+      }));
+
+      persistCmsState();
+      renderPublicSiteData();
+      showAdminToast('Spesifikasi armada tangki berhasil disimpan!');
+    }
+
+    function exportCmsJson() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(cmsState, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", "backup-konten-transportir-bbm.json");
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+      showAdminToast('File backup JSON berhasil diunduh!');
+    }
+
+    function importCmsJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && Array.isArray(imported.slides)) {
+            cmsState = {
+              settings: { ...DEFAULT_CMS_DATA.settings, ...(imported.settings || {}) },
+              slides: imported.slides,
+              prices: imported.prices || DEFAULT_CMS_DATA.prices,
+              fleets: imported.fleets || DEFAULT_CMS_DATA.fleets
+            };
+            currentIndex = 0;
+            persistCmsState();
+            renderPublicSiteData();
+            openAdminDashboard();
+            showAdminToast('Backup JSON berhasil dipulihkan!');
+          } else {
+            showAdminToast('Format file backup tidak valid.');
+          }
+        } catch (err) {
+          showAdminToast('Gagal membaca file JSON.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmResetCms() {
+      document.getElementById('resetConfirmBox').classList.remove('hidden');
+    }
+
+    function executeResetCms() {
+      cmsState = JSON.parse(JSON.stringify(DEFAULT_CMS_DATA));
+      currentIndex = 0;
+      persistCmsState();
+      renderPublicSiteData();
+      openAdminDashboard();
+      document.getElementById('resetConfirmBox').classList.add('hidden');
+      showAdminToast('Seluruh data berhasil dikembalikan ke pengaturan default.');
+    }
+
+    /**
+     * =========================================================================
+     * 11. INISIALISASI AWAL
+     * =========================================================================
+     */
+    function initSlider() {
+      cmsState.slides.forEach((item) => {
+        const img = new Image();
+        img.src = item.image;
+      });
+
+      renderPublicSiteData();
+      startAutoplayTimer();
+      lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', initSlider);
+  </script>
+</body>
+</html>
